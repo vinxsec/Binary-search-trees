@@ -34,6 +34,24 @@ class Tree {
 
     return buildRecursive(0, sortedUnique.length - 1);
   }
+
+  includes(value) {
+    let current = this.root;
+
+    while (current !== null) {
+      if (value === current.data) {
+        return true;
+      }
+
+      if (value < current.data) {
+        current = current.left;
+      } else {
+        current = current.right;
+      }
+    }
+
+    return false;
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
