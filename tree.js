@@ -108,7 +108,6 @@ class Tree {
         return node;
       }
 
-      // Target found: handle child cases
       if (node.left === null && node.right === null) {
         return null;
       }
@@ -121,7 +120,6 @@ class Tree {
         return node.left;
       }
 
-      // Two children: replace with in-order successor (smallest in right subtree)
       const successor = findMin(node.right);
       node.data = successor.data;
       node.right = deleteRecursive(node.right, successor.data);
@@ -129,6 +127,31 @@ class Tree {
     };
 
     this.root = deleteRecursive(this.root, value);
+  }
+
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    if (this.root === null) {
+      return;
+    }
+
+    const queue = [this.root];
+
+    while (queue.length > 0) {
+      const current = queue.shift();
+      callback(current.data);
+
+      if (current.left !== null) {
+        queue.push(current.left);
+      }
+
+      if (current.right !== null) {
+        queue.push(current.right);
+      }
+    }
   }
 }
 

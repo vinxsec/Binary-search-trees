@@ -6,26 +6,22 @@ const tree = new Tree(array);
 console.log("=== Initial Tree ===");
 prettyPrint(tree.root);
 
-console.log("\n=== Delete missing value (999) ===");
-tree.deleteItem(999);
-prettyPrint(tree.root);
+console.log("\n=== Level-Order Traversal (values) ===");
+const levelOrderValues = [];
+tree.levelOrderForEach((value) => {
+  levelOrderValues.push(value);
+});
+console.log(levelOrderValues);
 
-console.log("\n=== Delete leaf node (1) ===");
-tree.deleteItem(1);
-console.log("Includes 1:", tree.includes(1));
-prettyPrint(tree.root);
-
-console.log("\n=== Delete node with one child (67) ===");
-tree.deleteItem(67);
-console.log("Includes 67:", tree.includes(67));
-prettyPrint(tree.root);
-
-console.log("\n=== Delete node with two children / root (8) ===");
-tree.deleteItem(8);
-console.log("Includes 8:", tree.includes(8), "| New root:", tree.root?.data);
-prettyPrint(tree.root);
-
-console.log("\n=== Delete from empty tree ===");
+console.log("\n=== Level-Order on Empty Tree ===");
 const emptyTree = new Tree([]);
-emptyTree.deleteItem(10);
-console.log("Empty tree root:", emptyTree.root);
+const emptyValues = [];
+emptyTree.levelOrderForEach((value) => emptyValues.push(value));
+console.log("Empty tree values:", emptyValues);
+
+console.log("\n=== Missing Callback Error Test ===");
+try {
+  tree.levelOrderForEach();
+} catch (error) {
+  console.log("Caught expected error:", error.message);
+}
