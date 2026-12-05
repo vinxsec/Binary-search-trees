@@ -6,22 +6,34 @@ const tree = new Tree(array);
 console.log("=== Initial Tree ===");
 prettyPrint(tree.root);
 
-console.log("\n=== Level-Order Traversal (values) ===");
-const levelOrderValues = [];
-tree.levelOrderForEach((value) => {
-  levelOrderValues.push(value);
-});
-console.log(levelOrderValues);
+console.log("\n=== In-Order Traversal ===");
+const inOrderValues = [];
+tree.inOrderForEach((value) => inOrderValues.push(value));
+console.log(inOrderValues);
 
-console.log("\n=== Level-Order on Empty Tree ===");
+console.log("\n=== Pre-Order Traversal ===");
+const preOrderValues = [];
+tree.preOrderForEach((value) => preOrderValues.push(value));
+console.log(preOrderValues);
+
+console.log("\n=== Post-Order Traversal ===");
+const postOrderValues = [];
+tree.postOrderForEach((value) => postOrderValues.push(value));
+console.log(postOrderValues);
+
+console.log("\n=== Depth-First on Empty Tree ===");
 const emptyTree = new Tree([]);
-const emptyValues = [];
-emptyTree.levelOrderForEach((value) => emptyValues.push(value));
-console.log("Empty tree values:", emptyValues);
+const emptyCheck = [];
+emptyTree.inOrderForEach((v) => emptyCheck.push(v));
+emptyTree.preOrderForEach((v) => emptyCheck.push(v));
+emptyTree.postOrderForEach((v) => emptyCheck.push(v));
+console.log("Empty tree DFS values:", emptyCheck);
 
-console.log("\n=== Missing Callback Error Test ===");
-try {
-  tree.levelOrderForEach();
-} catch (error) {
-  console.log("Caught expected error:", error.message);
+console.log("\n=== Missing Callback Error Tests ===");
+for (const method of ["inOrderForEach", "preOrderForEach", "postOrderForEach"]) {
+  try {
+    tree[method]();
+  } catch (error) {
+    console.log(`${method} caught expected error:`, error.message);
+  }
 }

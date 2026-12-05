@@ -153,6 +153,57 @@ class Tree {
       }
     }
   }
+
+  inOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+      traverse(node.left);
+      callback(node.data);
+      traverse(node.right);
+    };
+
+    traverse(this.root);
+  }
+
+  preOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+      callback(node.data);
+      traverse(node.left);
+      traverse(node.right);
+    };
+
+    traverse(this.root);
+  }
+
+  postOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+      traverse(node.left);
+      traverse(node.right);
+      callback(node.data);
+    };
+
+    traverse(this.root);
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
