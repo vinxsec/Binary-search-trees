@@ -241,6 +241,34 @@ class Tree {
 
     return undefined;
   }
+
+  isBalanced() {
+    const checkBalance = (node) => {
+      if (node === null) {
+        return { balanced: true, height: -1 };
+      }
+
+      const left = checkBalance(node.left);
+      if (!left.balanced) {
+        return { balanced: false, height: 0 };
+      }
+
+      const right = checkBalance(node.right);
+      if (!right.balanced) {
+        return { balanced: false, height: 0 };
+      }
+
+      const isCurrentBalanced = Math.abs(left.height - right.height) <= 1;
+      const currentHeight = 1 + Math.max(left.height, right.height);
+
+      return {
+        balanced: isCurrentBalanced,
+        height: currentHeight,
+      };
+    };
+
+    return checkBalance(this.root).balanced;
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {

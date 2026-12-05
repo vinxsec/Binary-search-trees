@@ -5,14 +5,16 @@ const tree = new Tree(array);
 
 console.log("=== Initial Tree ===");
 prettyPrint(tree.root);
+console.log("Is initially balanced?:", tree.isBalanced());
 
-console.log("\n=== Node Depths ===");
-console.log("Depth of root (8):", tree.depth(8));
-console.log("Depth of node (4):", tree.depth(4));
-console.log("Depth of node (3):", tree.depth(3));
-console.log("Depth of node (6345):", tree.depth(6345));
-console.log("Depth of missing value (999):", tree.depth(999));
+console.log("\n=== Unbalancing Tree ===");
+tree.insert(7000);
+tree.insert(8000);
+tree.insert(9000);
+tree.insert(10000);
+prettyPrint(tree.root);
+console.log("Is balanced after inserting deep branch?:", tree.isBalanced());
 
-console.log("\n=== Depth on Empty Tree ===");
+console.log("\n=== Empty Tree Balance ===");
 const emptyTree = new Tree([]);
-console.log("Depth in empty tree (8):", emptyTree.depth(8));
+console.log("Is empty tree balanced?:", emptyTree.isBalanced());
