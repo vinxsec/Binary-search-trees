@@ -204,6 +204,27 @@ class Tree {
 
     traverse(this.root);
   }
+
+  height(value) {
+    let targetNode = this.root;
+
+    while (targetNode !== null && targetNode.data !== value) {
+      targetNode = value < targetNode.data ? targetNode.left : targetNode.right;
+    }
+
+    if (targetNode === null) {
+      return undefined;
+    }
+
+    const measureEdges = (node) => {
+      if (node === null) {
+        return -1;
+      }
+      return 1 + Math.max(measureEdges(node.left), measureEdges(node.right));
+    };
+
+    return measureEdges(targetNode);
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
