@@ -12,9 +12,27 @@ class Tree {
   }
 
   buildTree(array) {
-    // 1. Deduplicate and sort ascending: [...new Set(array)].sort((a, b) => a - b)
-    // 2. Recursively pick mid, build left [start, mid - 1] and right [mid + 1, end]
-    // 3. Return root node
+    if (!Array.isArray(array) || array.length === 0) {
+      return null;
+    }
+
+    const sortedUnique = [...new Set(array)].sort((a, b) => a - b);
+
+    const buildRecursive = (start, end) => {
+      if (start > end) {
+        return null;
+      }
+
+      const mid = Math.floor((start + end) / 2);
+      const node = new Node(sortedUnique[mid]);
+
+      node.left = buildRecursive(start, mid - 1);
+      node.right = buildRecursive(mid + 1, end);
+
+      return node;
+    };
+
+    return buildRecursive(0, sortedUnique.length - 1);
   }
 }
 
