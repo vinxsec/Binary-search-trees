@@ -269,6 +269,16 @@ class Tree {
 
     return checkBalance(this.root).balanced;
   }
+
+  rebalance() {
+    if (this.root === null) {
+      return;
+    }
+
+    const values = [];
+    this.inOrderForEach((value) => values.push(value));
+    this.root = this.buildTree(values);
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
