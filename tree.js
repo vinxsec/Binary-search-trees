@@ -83,6 +83,53 @@ class Tree {
       }
     }
   }
+
+  deleteItem(value) {
+    const findMin = (node) => {
+      let current = node;
+      while (current.left !== null) {
+        current = current.left;
+      }
+      return current;
+    };
+
+    const deleteRecursive = (node, target) => {
+      if (node === null) {
+        return null;
+      }
+
+      if (target < node.data) {
+        node.left = deleteRecursive(node.left, target);
+        return node;
+      }
+
+      if (target > node.data) {
+        node.right = deleteRecursive(node.right, target);
+        return node;
+      }
+
+      // Target found: handle child cases
+      if (node.left === null && node.right === null) {
+        return null;
+      }
+
+      if (node.left === null) {
+        return node.right;
+      }
+
+      if (node.right === null) {
+        return node.left;
+      }
+
+      // Two children: replace with in-order successor (smallest in right subtree)
+      const successor = findMin(node.right);
+      node.data = successor.data;
+      node.right = deleteRecursive(node.right, successor.data);
+      return node;
+    };
+
+    this.root = deleteRecursive(this.root, value);
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
