@@ -225,6 +225,22 @@ class Tree {
 
     return measureEdges(targetNode);
   }
+
+  depth(value) {
+    let current = this.root;
+    let edges = 0;
+
+    while (current !== null) {
+      if (value === current.data) {
+        return edges;
+      }
+
+      current = value < current.data ? current.left : current.right;
+      edges += 1;
+    }
+
+    return undefined;
+  }
 }
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
